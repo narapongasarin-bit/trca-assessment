@@ -1,0 +1,145 @@
+/* Participant information and the decision form use the questionnaire's Sarabun typeface. */
+body.study-mode {
+  --study-navy: #183952;
+  --study-teal: #1c655f;
+  --study-line: #cfdbd9;
+  background: #f7f9f7;
+  color: #20343f;
+}
+.study-mode > header, .study-mode > .actions { display: none; }
+.study-mode main {
+  max-width: 1120px;
+  padding: 0 clamp(18px, 4vw, 50px) 48px;
+}
+#main:focus { outline: none; }
+.study { font-size: 16px; line-height: 1.75; }
+.study h1, .study h2, .study-exit h1 { color: var(--study-navy); }
+.study h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.45; }
+.study p, .study-exit p { color: #3f525b; }
+.study-mast, .study-brand, .study-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.study-mast { justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--study-line); }
+.study-brand b {
+  color: var(--study-navy);
+  font: 750 25px/1.2 "Sarabun", sans-serif;
+  letter-spacing: -.8px;
+}
+.study-brand span { padding-left: 14px; border-left: 1px solid #abbebc; font-size: 15px; }
+.study-area { gap: 9px; font-size: 13px; color: #455a62; }
+.study-area img { object-fit: contain; border-radius: 50%; }
+.study-hero, .study-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+}
+.study-hero { align-items: center; padding: clamp(32px, 5vw, 64px) 0 36px; }
+.study p.study-english, .study-exit .study-english {
+  margin: 0 0 13px;
+  color: var(--study-teal);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.study h1 { margin: 0 0 16px; font-size: clamp(32px, 4.3vw, 54px); line-height: 1.24; }
+.study-intro { max-width: 52ch; margin-bottom: 21px; font-size: 17px; }
+.study-pdf, .study-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 11px 17px;
+  border: 1px solid var(--study-navy);
+  border-radius: 9px;
+  background: var(--study-navy);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.study-pdf span { flex-shrink: 0; font-size: 12px; font-weight: 600; }
+.study-pdf:hover, .study-continue:hover:enabled { background: #0e3049; }
+.study p.study-file-info { margin: 7px 0 0; font-size: 13px; color: #53666b; }
+.study-outline {
+  padding: clamp(19px, 3vw, 30px);
+  border: 1px solid #c9d9d4;
+  border-top: 4px solid var(--study-teal);
+  border-radius: 14px;
+  background: #fff;
+}
+.study-outline h2 { margin-bottom: 5px; font-size: 17px; }
+.study-metrics { display: flex; gap: 20px; align-items: baseline; margin-bottom: 10px; color: var(--study-teal); }
+.study-metrics strong { font-size: 39px; line-height: 1.45; }
+.study-metrics strong small { font-size: 17px; }
+.study-metrics > span { font-size: 16px; }
+.study-dimensions { list-style: none; padding: 0; margin: 0; }
+.study-dimensions li {
+  display: grid;
+  grid-template-columns: 31px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid #dde5e2;
+  line-height: 1.5;
+}
+.study-dimensions li:last-child { padding-bottom: 0; }
+.study-dimensions li > b { font-size: 14px; white-space: nowrap; }
+.dim-key { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 6px; font-weight: 700; }
+.key-k { background: #e8f0f8; color: #315b7f; }
+.key-s { background: #e1f0eb; color: #246352; }
+.key-a { background: #f7eddc; color: #80541e; }
+.study-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.study-guide > section, .study-contact, .study-decision, .study-exit {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--study-line);
+  border-radius: 14px;
+  background: white;
+}
+.study-guide p:last-child, .study-contact p:last-child { margin-bottom: 0; }
+.study-contact { margin: 16px 0; padding-block: 0; }
+.study-contact summary { padding: 15px 0; color: var(--study-navy); font-weight: 600; cursor: pointer; }
+.study-contact[open] { padding-bottom: 17px; }
+.study-contact a, .study-return { color: var(--study-teal); overflow-wrap: anywhere; }
+.study-decision { background: #ecf3ef; border-color: #c7dad0; }
+.study-decision fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.study-decision legend { padding: 0; font-size: 22px; line-height: 1.5; font-weight: 700; color: var(--study-navy); }
+.study-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border: 1px solid #b9c9c6;
+  border-radius: 9px;
+  background: white;
+  cursor: pointer;
+}
+.study-choice:has(input:checked) { outline: 2px solid var(--study-teal); outline-offset: -2px; }
+.study-choice input { width: 20px; height: 20px; flex: 0 0 auto; margin: 4px 0 0; accent-color: var(--study-teal); }
+.study-choice strong, .study-choice small { display: block; }
+.study-choice small { font-size: 14px; color: #4a5e67; }
+.study-continue { margin-top: 16px; cursor: pointer; }
+.study-continue:disabled { background: #d7dfdd; color: #49585d; border-color: #c6d2cf; cursor: default; }
+.study-draft { margin: 12px 0 0; }
+.study-warning, .study-draft { padding: 12px 14px; background: #fff4d9; border: 1px solid #cfb572; border-radius: 8px; }
+.study-exit { max-width: 550px; margin: clamp(34px, 11vh, 90px) auto 0; }
+.study-exit h1 { margin: 0 0 12px; font-size: 30px; }
+.study-return { min-height: 44px; padding: 8px 0; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.study-mode :is(a, button, input, summary):focus-visible { outline: 3px solid #a56814; outline-offset: 3px; }
+@media (max-width: 740px) {
+  .study-hero, .study-guide { grid-template-columns: minmax(0, 1fr); }
+  .study-hero { gap: 22px; padding-bottom: 16px; }
+  .study-guide { gap: 14px; }
+  .study-area span { max-width: 120px; line-height: 1.5; }
+}
+@media (max-width: 480px) {
+  .study-mast { gap: 8px; }
+  .study-brand { display: block; }
+  .study-brand span { display: block; padding: 0; border: 0; font-size: 12px; }
+  .study-area { font-size: 12px; }
+  .study-area img { width: 32px; height: 32px; }
+  .study-pdf, .study-continue { width: 100%; }
+}
