@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="แบบประเมินสมรรถนะการวิจัยของครู 3 มิติ พัฒนาด้วยแผนที่โครงสร้างและการวัดแบบราสช์">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/consent.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -22,13 +23,84 @@
   <div class="prog"><i id="pbar" style="width:0%"></i></div>
 </header>
 
-<main id="main"></main>
+<main id="main" tabindex="-1"></main>
 <div class="actions"><div id="actions"></div></div>
 
+<template id="consent-page">
+  <div class="study">
+    <div class="study-mast">
+      <div class="study-brand"><b lang="en">TRCA</b><span>ข้อมูลสำหรับอาสาสมัคร</span></div>
+      <div class="study-area"><img src="assets/logo-sppo-loei1.jpg" width="38" height="38" alt=""><span>สำหรับครูในสังกัด สพป.เลย เขต 1</span></div>
+    </div>
+    <p class="study-warning" id="config-warning" role="alert" hidden>
+      ระบบรับคำตอบยังตั้งค่าไม่ครบ กรุณาติดต่อผู้วิจัยก่อนเริ่มตอบแบบวัด
+    </p>
+    <div class="study-hero">
+      <section aria-labelledby="study-title">
+        <p class="study-english" lang="en">Teacher Research Competency Assessment</p>
+        <h1 id="study-title">แบบวัดสมรรถนะ<br>การวิจัยของครู</h1>
+        <p class="study-intro">ขอเชิญคุณครูร่วมพัฒนาและตรวจสอบคุณภาพของแบบวัด ผู้วิจัยจะรายงานผลในภาพรวม เพื่อใช้วางแผนพัฒนาครูด้านการวิจัย</p>
+        <a class="study-pdf" href="assets/participant-information-v1.pdf" target="_blank" rel="noopener">อ่านเอกสารข้อมูลและขอความยินยอมฉบับเต็ม <span>PDF</span></a>
+        <p class="study-file-info">3 หน้า · ฉบับที่ 1.0 วันที่ 18 พฤศจิกายน 2569 · เปิดในแท็บใหม่</p>
+      </section>
+      <section class="study-outline" aria-labelledby="outline-title">
+        <h2 id="outline-title">แบบวัดทั้ง 3 ด้าน</h2>
+        <div class="study-metrics"><strong>68 <small>ข้อ</small></strong><span>ประมาณ <b>60</b> นาที</span></div>
+        <ul class="study-dimensions">
+          <li><span class="dim-key key-k" aria-hidden="true">K</span><span>ความรู้ความเข้าใจในการวิจัย</span><b>28 ข้อ</b></li>
+          <li><span class="dim-key key-s" aria-hidden="true">S</span><span>ทักษะการวิจัยจากสถานการณ์</span><b>20 ข้อ</b></li>
+          <li><span class="dim-key key-a" aria-hidden="true">A</span><span>คุณลักษณะด้านการวิจัย</span><b>20 ข้อ</b></li>
+        </ul>
+      </section>
+    </div>
+    <div class="study-guide">
+      <section aria-labelledby="expect-title">
+        <h2 id="expect-title">เมื่อเข้าร่วม คุณครูจะทำอะไรบ้าง</h2>
+        <p>ตอบข้อมูลทั่วไป 6 รายการ ได้แก่ เพศ วิทยฐานะ ประสบการณ์สอน ขนาดโรงเรียน ระดับชั้นที่สอนเป็นหลัก และจำนวนงานวิจัยที่เคยทำ</p>
+        <p>ตอบแบบวัดออนไลน์หนึ่งครั้งในเวลาที่สะดวกนอกเวลาสอน ใช้อุปกรณ์ของท่านเอง แต่ละข้อมี 4 ตัวเลือก โปรดเลือกคำตอบด้วยตนเองให้ครบก่อนกดส่ง</p>
+        <p id="reveal-note">เมื่อส่งแล้ว ท่านสามารถเปิดดูเฉลยและเหตุผลรายข้อเพื่อทบทวนด้วยตนเอง</p>
+      </section>
+      <section aria-labelledby="rights-title">
+        <h2 id="rights-title">สิทธิของคุณครูและการใช้ข้อมูล</h2>
+        <p>การเข้าร่วมเป็นความสมัครใจ การตัดสินใจของท่านไม่มีผลต่อการนิเทศ การปฏิบัติงาน หรือวิทยฐานะ หากเหนื่อยหรือไม่สบายใจ ท่านพักหรือยุติการตอบก่อนกดส่งได้โดยไม่ต้องแจ้งเหตุผล</p>
+        <p>หลังยืนยันเข้าร่วม ระบบจะเก็บคำตอบที่ยังทำไม่เสร็จไว้ในอุปกรณ์เพื่อกลับมาตอบต่อ คำตอบจะส่งถึงผู้วิจัยเมื่อท่านกดส่งเท่านั้น</p>
+        <p>แบบวัดใช้รหัสอ้างอิงแทนชื่อ ไม่ถามชื่อครูหรือชื่อโรงเรียน และไม่ส่งผลรายบุคคลหรือรายโรงเรียนให้ผู้บริหารหรือเขตพื้นที่ เมื่อส่งแล้ว ผู้วิจัยไม่สามารถแยกคำตอบของท่านออกจากชุดข้อมูลรวมได้</p>
+      </section>
+    </div>
+    <details class="study-contact">
+      <summary>ผู้วิจัยและช่องทางสอบถาม</summary>
+      <p><strong>นายนราพงศ์ อาษารินทร์</strong> ดำเนินโครงการในฐานะนักศึกษาปริญญาเอก สาขาวิชาการวัดและประเมินผลการศึกษา คณะศึกษาศาสตร์ มหาวิทยาลัยขอนแก่น โครงการนี้เป็นงานวิทยานิพนธ์ส่วนบุคคล</p>
+      <p>อาจารย์ที่ปรึกษา รศ. ดร.พัชรี จันทร์เพ็ง · ติดต่อผู้วิจัยที่ <a href="mailto:narapong.a@kkumail.com">narapong.a@kkumail.com</a> หรือดูช่องทางติดต่อศูนย์จริยธรรมการวิจัยในมนุษย์ในเอกสารฉบับเต็ม หน้า 2</p>
+    </details>
+    <form id="consent-form" class="study-decision">
+      <fieldset>
+        <legend>ท่านประสงค์เข้าร่วมการวิจัยหรือไม่</legend>
+        <p>โปรดอ่านเอกสารฉบับเต็มด้านบน แล้วเลือกตามความสมัครใจของท่าน</p>
+        <label class="study-choice"><input type="radio" name="participation" value="yes" id="cs" required>
+          <span><strong>ยินยอมเข้าร่วมการวิจัย</strong><small>ข้าพเจ้าได้อ่านและเข้าใจเอกสารข้อมูลและขอความยินยอมโดยตลอดแล้ว และสมัครใจเข้าร่วม</small></span>
+        </label>
+        <label class="study-choice"><input type="radio" name="participation" value="no">
+          <span><strong>ไม่ยินยอมเข้าร่วมการวิจัย</strong><small>ท่านปิดหน้านี้ได้ทันที หรือเลือกออกจากแบบวัดด้านล่าง โดยไม่มีการส่งคำตอบ</small></span>
+        </label>
+      </fieldset>
+      <p id="draft-notice" class="study-draft" hidden>มีแบบวัดที่ค้างไว้บนอุปกรณ์นี้ หากยืนยันออก ระบบจะลบคำตอบที่ค้างไว้ในอุปกรณ์</p>
+      <button type="submit" class="study-continue" disabled>ยืนยันการเลือก</button>
+    </form>
+  </div>
+</template>
+<template id="declined-page">
+  <section class="study-exit">
+    <p class="study-english" lang="en">TRCA</p>
+    <h1 tabindex="-1">ออกจากแบบวัดแล้ว</h1>
+    <p>ขอบคุณที่พิจารณาคำเชิญ ท่านปิดหน้านี้ได้เลย ระบบไม่ได้ส่งคำตอบของท่านให้ผู้วิจัย</p>
+    <button type="button" class="study-return">กลับไปอ่านคำชี้แจง</button>
+  </section>
+</template>
+
 <noscript>
-  <div style="padding:24px">ระบบนี้ต้องเปิดใช้งาน JavaScript จึงจะทำงานได้ กรุณาเปิดใช้งานแล้วโหลดหน้านี้ใหม่</div>
+  <div style="padding:24px">กรุณาเปิด JavaScript เพื่อใช้แบบวัด หรือ <a href="assets/participant-information-v1.pdf">อ่านเอกสารข้อมูลสำหรับอาสาสมัคร (PDF)</a></div>
 </noscript>
 
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?consent=1"></script>
 </body>
 </html>
